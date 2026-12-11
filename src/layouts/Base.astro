@@ -2,6 +2,7 @@
 // Layout = a "casca" da página: <head>, fontes, CSS global, dados para o
 // Google (JSON-LD) e o script que escolhe a aba antes de desenhar a tela.
 import '../styles/global.css';
+import Prototipo from '../components/Prototipo.astro';
 import { ENDERECO, INSTAGRAM_URL, FACEBOOK_URL } from '../config.js';
 import { CHAVE_SESSAO, CELULAR } from '../dados/entrada.js';
 import { ACOMODACOES } from '../dados/acomodacoes.js';
@@ -129,11 +130,13 @@ const cssAbaInicial = `<style>${ids
     </script>
     <Fragment set:html={cssAbaInicial} />
 
-    <!-- JSON-LD: o Google lê; a pessoa não vê -->
-    <script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} />
+    <!-- JSON-LD desligado no protótipo: ele "apresenta" o site como o oficial
+         da Chácara para Google e IAs. Religar no site oficial:
+         <script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} /> -->
   </head>
   <body>
     <slot />
+    <Prototipo />
 
     <script>
       import '../scripts/main.js';

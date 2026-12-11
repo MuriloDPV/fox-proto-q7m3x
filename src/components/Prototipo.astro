@@ -1,0 +1,58 @@
+---
+// Selo fixo "Protótipo": avisa a qualquer pessoa que este NÃO é o site
+// oficial da Chácara Ludwig (todos os contatos do protótipo vão para o
+// Murilo). Remover este componente no site oficial (Base.astro).
+---
+
+<p class="prototipo" role="note">
+  <span class="prototipo__ponto" aria-hidden="true"></span>
+  Protótipo <span class="prototipo__sep" aria-hidden="true">·</span> não é o site oficial
+</p>
+
+<style>
+  .prototipo {
+    position: fixed;
+    left: var(--margem);
+    bottom: max(var(--margem), env(safe-area-inset-bottom));
+    z-index: 61;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0.62rem 0.95rem 0.6rem 0.85rem;
+    border-radius: 999px;
+    background: rgb(42 32 25 / 0.86); /* = --noite */
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 0 1px rgb(216 191 143 / 0.28);
+    color: var(--sobre-foto);
+    font: 500 0.66rem / 1 var(--sans);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  .prototipo__ponto {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ouro-claro);
+  }
+
+  .prototipo__sep {
+    color: var(--ouro-claro);
+  }
+
+  /* celular: fica logo acima da barra fixa de Reservar (Flutuantes.astro) */
+  @media (max-width: 899px) {
+    .prototipo {
+      bottom: calc(50px + 1.2rem + env(safe-area-inset-bottom) + 0.6rem);
+      font-size: 0.6rem;
+      padding: 0.55rem 0.8rem 0.53rem 0.72rem;
+    }
+  }
+
+  :global(body.menu-aberto) .prototipo {
+    opacity: 0;
+  }
+</style>

@@ -6,15 +6,25 @@
 export const MOTOR_RESERVAS_URL = 'https://www.chacaraludwig.com.br';
 
 // Formato que o motor espera: /search/AAAA-MM-DD/AAAA-MM-DD/N
+// PROTÓTIPO: a busca NÃO abre o motor de reservas real da Chácara. Ela
+// manda as datas pelo WhatsApp do Murilo, pra nenhum pedido chegar à equipe.
+// (No site oficial, voltar para: `${MOTOR_RESERVAS_URL}/search/${checkin}/${checkout}/${hospedes}`)
 export function urlBusca(checkin, checkout, hospedes) {
-  return `${MOTOR_RESERVAS_URL}/search/${checkin}/${checkout}/${hospedes}`;
+  const br = (d) => d.split('-').reverse().join('/');
+  return linkWhatsApp(
+    `Olá! Vim pelo protótipo do site da Chácara Ludwig.\nCheck-in: ${br(checkin)}\nCheck-out: ${br(checkout)}\nHóspedes: ${hospedes}`
+  );
 }
 
 // ---------- Contatos ----------
-export const WHATSAPP_NUMERO = '5555981159007'; // principal, reservas
-export const WHATSAPP_EXIBICAO = '(55) 98115-9007';
-export const TELEFONE_2_NUMERO = '5555999089584';
-export const TELEFONE_2_EXIBICAO = '(55) 99908-9584';
+// PROTÓTIPO: todos os contatos apontam para o Murilo, não para a Chácara,
+// pra nenhuma mensagem ou ligação de teste chegar à equipe deles.
+// Números reais da Chácara (para o site oficial): WhatsApp 5555981159007
+// "(55) 98115-9007"; telefone 5555999089584 "(55) 99908-9584".
+export const WHATSAPP_NUMERO = '5555996049928';
+export const WHATSAPP_EXIBICAO = '(55) 99604-9928';
+export const TELEFONE_2_NUMERO = '5555996049928';
+export const TELEFONE_2_EXIBICAO = '(55) 99604-9928';
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/chacaraludwig';
 export const INSTAGRAM_EXIBICAO = '@chacaraludwig';
@@ -48,22 +58,22 @@ export function linkWhatsApp(texto, numero = WHATSAPP_NUMERO) {
 }
 
 export const MENSAGEM_RESERVA =
-  'Olá! Vim pelo site e gostaria de informações para uma reserva na Chácara Ludwig.';
+  'Olá! Vim pelo protótipo do site e gostaria de informações para uma reserva na Chácara Ludwig.';
 
 export const MENSAGEM_EVENTO =
-  'Olá! Vim pelo site e gostaria de um orçamento para um evento na Chácara Ludwig.';
+  'Olá! Vim pelo protótipo do site e gostaria de um orçamento para um evento na Chácara Ludwig.';
 
 export const MENSAGEM_VISITA_GUIADA =
-  'Olá! Vim pelo site e gostaria de agendar uma visita guiada ao Jardim de Esculturas para um grupo.\n' +
+  'Olá! Vim pelo protótipo do site e gostaria de agendar uma visita guiada ao Jardim de Esculturas para um grupo.\n' +
   'Número de pessoas: \nData pretendida: ';
 
 export const MENSAGEM_VISITA_DIA =
-  'Olá! Vim pelo site e gostaria de saber o valor da entrada e os horários para visitar a Chácara Ludwig sem me hospedar.';
+  'Olá! Vim pelo protótipo do site e gostaria de saber o valor da entrada e os horários para visitar a Chácara Ludwig sem me hospedar.';
 
 export const MENSAGEM_CAVALO =
-  'Olá! Vim pelo site e gostaria de agendar um passeio a cavalo na Chácara Ludwig.\n' +
+  'Olá! Vim pelo protótipo do site e gostaria de agendar um passeio a cavalo na Chácara Ludwig.\n' +
   'Passeio: curto ou longo?\nData pretendida: \nNúmero de pessoas: ';
 
 export const MENSAGEM_ALMOCO =
-  'Olá! Vim pelo site e gostaria de informações sobre almoço para um grupo na Chácara Ludwig.\n' +
+  'Olá! Vim pelo protótipo do site e gostaria de informações sobre almoço para um grupo na Chácara Ludwig.\n' +
   'Número de pessoas: \nData pretendida: ';
