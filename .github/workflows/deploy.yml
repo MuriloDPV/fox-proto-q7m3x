@@ -1,4 +1,5 @@
-# Publica o site no GitHub Pages a cada push na main (workflow oficial do Astro).
+# SITE FORA DO AR (15/12/2026, Almir recusou por contrato): publica só uma página em branco.
+# Para voltar ao ar, reverta este commit (git revert) e dê push.
 name: Deploy to GitHub Pages
 
 on:
@@ -19,10 +20,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-      - name: Install, build, and upload
-        uses: withastro/action@v5
+      - name: Página em branco
+        run: |
+          mkdir -p out
+          printf '%s' '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title></title></head><body></body></html>' > out/index.html
+          cp out/index.html out/404.html
+          echo "ludwig.athomon.com" > out/CNAME
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
 
   deploy:
     needs: build
